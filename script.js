@@ -1,7 +1,7 @@
 
 
 const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
 const drawButton  = document.getElementById('drawButton');
 const eraseButton = document.getElementById('eraseButton');
@@ -41,6 +41,7 @@ function startDrawing(event) {
       return;
     }
 
+    saveSnapshot();
     state.isDrawing = true;
     ctx.beginPath();
     ctx.moveTo(event.offsetX, event.offsetY);
@@ -82,5 +83,27 @@ colorInput.addEventListener('input', () => {
 });
 
 clearButton.addEventListener('click', () => {
+  saveSnapshot();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 });
+
+const MAX_UNDO = 30;
+
+function saveSnapshot() {
+  undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+
+  if (undoStack.length > MAX_UNDO) {
+    undoStack.shift();
+  }
+}
+
+function undo() {
+  if (undoStack.length === 0) {
+    return;
+  }
+
+  const snapshot = undoStack.pop();
+  ctx.putImageData(snapshot, 0, 0);
+}
+
+undoButton.addEventListener('click', undo);
