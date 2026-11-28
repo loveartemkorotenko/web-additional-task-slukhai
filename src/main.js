@@ -14,3 +14,24 @@ const sizeValue  = document.getElementById('sizeValue');
 const colorInput = document.getElementById('colorInput');
 
 const toolButtons = document.querySelectorAll('.tool-button');
+
+const state = {
+  tool: 'draw',
+  size: Number(sizeInput.value),
+  color: colorInput.value,
+  isDrawing: false,
+};
+
+const undoStack = [];
+
+function setTool(tool, button) {
+  state.tool = tool;
+  toolButtons.forEach((toolButton) => toolButton.classList.remove('active'));
+  button.classList.add('active');
+}
+
+toolButtons.forEach((toolButton) => {
+  toolButton.addEventListener('click', () =>
+    setTool(toolButton.dataset.tool, toolButton),
+  );
+});
