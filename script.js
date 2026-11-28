@@ -69,3 +69,12 @@ canvas.addEventListener('mousedown', startDrawing);
 canvas.addEventListener('mousemove', draw);
 canvas.addEventListener('mouseup', stopDrawing);
 canvas.addEventListener('mouseleave', stopDrawing);
+
+sizeInput.addEventListener('input', () => {
+  state.size = Number(sizeInput.value);
+  sizeValue.textContent = sizeInput.value;
+});
+
+colorInput.addEventListener('input', () => {
+  state.color = colorInput.value;
+});
