@@ -35,3 +35,37 @@ toolButtons.forEach((toolButton) => {
     setTool(toolButton.dataset.tool, toolButton),
   );
 });
+
+function startDrawing(event) {
+    if (state.tool !== 'draw') {
+        return;
+    }
+
+    state.isDrawing = true;
+    ctx.beginPath();
+    ctx.moveTo(event.offsetX, event.offsetY);
+    draw(event);
+}
+
+function draw(event) {
+    if (!state.isDrawing) {
+        return;
+    }
+
+    ctx.lineWidth = state.size;
+    ctx.strokeStyle = state.color;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.lineTo(event.offsetX, event.offsetY);
+    ctx.stroke();
+}
+
+function stopDrawing() {
+    state.isDrawing = false;
+}
+
+canvas.addEventListener('mousedown', startDrawing);
+canvas.addEventListener('mousemove', draw);
+canvas.addEventListener('mouseup', stopDrawing);
+canvas.addEventListener('mouseleave', stopDrawing);
