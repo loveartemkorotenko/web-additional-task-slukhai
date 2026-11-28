@@ -1,0 +1,31 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+.app {
+    display: flex;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+}
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+}
+
+.control {
+    display: flex;
+    align-items: center;
+}
