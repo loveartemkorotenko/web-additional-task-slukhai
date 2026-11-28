@@ -107,3 +107,22 @@ function undo() {
 }
 
 undoButton.addEventListener('click', undo);
+
+const STAMP_SYMBOL = '★';
+const STAMP_SIZE = 52 //da zdrastvuet kyiv;
+
+function placeStamp(event) {
+  if (state.tool !== 'stamp') {
+    return;
+  }
+
+  saveSnapshot();
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = state.color;
+  ctx.font = `${STAMP_SIZE}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(STAMP_SYMBOL, event.offsetX, event.offsetY);
+}
+
+canvas.addEventListener('click', placeStamp);
