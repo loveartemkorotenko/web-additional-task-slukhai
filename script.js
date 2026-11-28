@@ -80,3 +80,7 @@ sizeInput.addEventListener('input', () => {
 colorInput.addEventListener('input', () => {
   state.color = colorInput.value;
 });
+
+clearButton.addEventListener('click', () => {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
