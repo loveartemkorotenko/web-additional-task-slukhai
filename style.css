@@ -4,28 +4,76 @@
 
 body {
     margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f0f0f0;
 }
 
 .app {
     display: flex;
+    gap: 16px;
+    padding: 16px;
+    min-height: 100vh;
 }
 
 .sidebar {
     display: flex;
     flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    background: #ffffff;
+    border: 2px solid #222222;
+    border-radius: 8px;
+}
+
+.sidebar button {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+    font-weight: bold;
+    background: #ffffff;
+    border: 2px solid #222222;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar button:hover {
+    background: #e6e6e6;
+}
+
+.sidebar .tool-button.active {
+    background: #222222;
+    color: #ffffff;
 }
 
 .workspace {
     display: flex;
     flex-direction: column;
+    gap: 16px;
 }
 
 .toolbar {
     display: flex;
     justify-content: space-between;
+    gap: 16px;
 }
 
 .control {
     display: flex;
     align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    background: #ffffff;
+    border: 2px solid #222222;
+    border-radius: 6px;
+}
+
+#sizeValue {
+    min-width: 2ch;
+    text-align: right;
+}
+
+canvas {
+    background: #ffffff;
+    border: 2px solid #222222;
+    cursor: crosshair;
 }
