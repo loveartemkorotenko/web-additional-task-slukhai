@@ -37,8 +37,8 @@ toolButtons.forEach((toolButton) => {
 });
 
 function startDrawing(event) {
-    if (state.tool !== 'draw') {
-        return;
+    if (state.tool === 'stamp') {
+      return;
     }
 
     state.isDrawing = true;
@@ -52,6 +52,8 @@ function draw(event) {
         return;
     }
 
+    ctx.globalCompositeOperation =
+    state.tool === 'erase' ? 'destination-out' : 'source-over';
     ctx.lineWidth = state.size;
     ctx.strokeStyle = state.color;
     ctx.lineCap = 'round';
